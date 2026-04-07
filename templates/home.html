@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<form action="/upload" method="post" enctype="multipart/form-data" onsubmit="showLoader()" class="card">
+    <input type="file" name="image" required>
+    <button type="submit">Upload & Detect</button>
+</form>
+
+<div class="image-row">
+
+    <div class="card">
+        <h3>Uploaded Image</h3>
+        {% if uploaded %}
+            <img src="/static/uploads/{{ uploaded }}">
+        {% else %}
+            <p>No image uploaded</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>Detected Image</h3>
+        {% if detected %}
+            <img src="/static/detected/{{ detected }}">
+        {% else %}
+            <p>No detection yet</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<div class="card results">
+    <h3>Detection Count</h3>
+    <p>🐊 Crocodile Crack: {{ counts['crocodile crack'] }}</p>
+    <p>↔️ Lateral Crack: {{ counts['lateral crack'] }}</p>
+    <p>↕️ Longitudinal Crack: {{ counts['longitudinal crack'] }}</p>
+    <p>🕳️ Pothole: {{ counts['pothole'] }}</p>
+
+    <h3>Accuracy: {{ accuracy }}%</h3>
+</div>
+
+{% endblock %}

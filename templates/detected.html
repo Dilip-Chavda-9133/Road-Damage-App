@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Detected Images</h2>
+
+<div class="gallery">
+    {% for img in images %}
+        <img src="/static/detected/{{ img }}" onclick="openSlider({{ loop.index0 }})">
+    {% endfor %}
+</div>
+
+<div id="slider" class="slider hidden">
+    <span onclick="closeSlider()">❌</span>
+    <button onclick="prev()">⬅</button>
+    <img id="slider-img">
+    <button onclick="next()">➡</button>
+</div>
+
+<script>
+let images = {{ images | tojson }};
+let index = 0;
+
+function openSlider(i){
+    index = i;
+    document.getElementById("slider").classList.remove("hidden");
+    showImage();
+}
+
+function showImage(){
+    document.getElementById("slider-img").src = "/static/detected/" + images[index];
+}
+
+function next(){
+    index = (index + 1) % images.length;
+    showImage();
+}
+
+function prev(){
+    index = (index - 1 + images.length) % images.length;
+    showImage();
+}
+
+function closeSlider(){
+    document.getElementById("slider").classList.add("hidden");
+}
+</script>
+
+{% endblock %}
